@@ -1,0 +1,52 @@
+# Frontend dependencies and build output
+node_modules/
+dist/
+.vite/
+coverage/
+*.log
+
+# Python environments, caches and build output
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+ENV/
+.env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+build/
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+.aws/
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+id_rsa
+id_ed25519
+
+# Only publish the two aggregate data files consumed by FastAPI.
+*.[cC][sS][vV]
+*.zip
+*.parquet
+/data/*
+!/data/language_metrics.csv
+!/data/all_language_pathways.csv
+
+# Local project notes, design input and unused root npm lockfile
+/package-lock.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
