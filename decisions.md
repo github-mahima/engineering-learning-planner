@@ -140,3 +140,18 @@
 **AMR mark:** Modify
 
 **Reasoning:** I decided not to follow the initial temporary hosting suggestion because the link would depend on my laptop remaining active. I preferred a permanent, independently accessible website for my professor and future portfolio use. After comparing the alternatives, I selected Vercel, reviewed the configuration, deployed the application, and manually verified that all charts and interactions worked correctly.
+
+
+### Decision 11 | Capstone | December, 15, 2026
+
+**Context:** The professor reviewed the application and suggested improving the crowded lower-left portion of the Language Landscape scatter plot by providing a separate detail view. 
+
+**AI tool:** ChatGPT.
+
+**Prompt / AI involvement:** I asked GPT to identify the crowded region using actual survey data and add an expandable detail graph while preserving the original chart, calculations, and connected interactions. After reviewing the first version, I requested improvements to the expandable header, highlighted region, and explanatory messages.
+
+**AI output:** GPT identified 20 languages within the 0–5% usage and interest region and implemented an expandable scatter plot with synchronized selection, clearer highlighting, and responsive styling. The production build and component checks passed.
+
+**AMR mark:** **Modify**
+
+**Reasoning:** I accepted the separate detail-view approach but requested usability refinements after manually reviewing it. I verified the main chart, expanded graph, language selections, and mobile layout before approving the changes. This addressed the professor's feedback without changing the analytical results or expanding the project scope.
