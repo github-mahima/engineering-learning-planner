@@ -155,3 +155,31 @@
 **AMR mark:** **Modify**
 
 **Reasoning:** I accepted the separate detail-view approach but requested usability refinements after manually reviewing it. I verified the main chart, expanded graph, language selections, and mobile layout before approving the changes. This addressed the professor's feedback without changing the analytical results or expanding the project scope.
+
+### Decision 12 | Capstone | December, 20, 2026
+
+**Context:** The professor identified few issues in my application: the small-sample warning did not appear for individual pathways, the Language Landscape details panel lacked interest without reported use, and the manager's question and original 10% check-in result were not visible on the page.
+
+**AI tool:** ChatGPT.
+
+**Prompt / AI involvement:** I asked GPT to make targeted corrections while preserving the original calculations and connected visualizations. I reviewed the updated interface and requested a less distracting presentation of the small-sample warnings.
+
+**AI output:** GPT added the manager's question and original check-in result, showing Rust (21.56%) and Go (16.50%) above the 10% threshold and TypeScript (7.59%) below it. It also added wanted-without-reported-use counts and percentages to the Language Landscape panel and changed the pathway warning to check individual counts below 30.
+
+**AMR mark:** **Modify**
+
+**Reasoning:** I accepted the calculation-based corrections but modified the warning presentation after reviewing the interface. Repeated warnings made the chart crowded, so I chose a small symbol beside affected pathways and a short explanation in the selected-target panel. Mojo → Erlang (20 respondents) now displays the warning. ChatGPT checks passed, and I manually reviewed the updated display. Final production verification will be completed before resubmission.
+
+### Decision 13 | Capstone | December, 20, 2026
+
+**Context:** The professor noted that the capstone repository did not include the original A3 cleaning step, preventing readers from rebuilding `stack_overflow_clean.csv` from the raw Stack Overflow survey.
+
+**AI tool:** ChatGPT.
+
+**Prompt / AI involvement:** I asked ChatGPT to locate my original A3 project, identify the actual cleaning operations, and verify the results before making changes. I then requested a standalone version of the original survey-cleaning process and complete README instructions.
+
+**AI output:** ChatGPT located the original A3 pipeline and added `scripts/clean_stack_overflow.py`, preserving the cleaning rules while excluding unrelated integration work. It updated the README with raw survey retrieval, cleaning, and aggregation commands. Independent reproduction checks reported byte-for-byte matches for the cleaned dataset and all three aggregate CSV files.
+
+**AMR mark:** **Accept**
+
+**Reasoning:** I accepted this approach because it reuses my original A3 cleaning logic instead of introducing new transformations. The verified pipeline reproduces 49,191 cleaned respondents, 27,079 eligible respondents, 42 language records, and 1,722 pathways. The original datasets and application calculations were not changed.

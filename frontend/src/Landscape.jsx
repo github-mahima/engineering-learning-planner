@@ -117,6 +117,19 @@ export default function Landscape({ languages, selected, setSelected }) {
       <div className="kicker">01 / Language Landscape</div>
       <h2 id="landscape-title">Rust attracts strong interest beyond its current use.</h2>
       <p className="deck">34.20% want to work with Rust, compared with 15.75% who reported using it. Respondents could select Rust in both answers.</p>
+      <section className="landscape-insight" aria-labelledby="upskilling-question">
+        <p className="insight-label">FOR ENGINEERING MANAGERS</p>
+        <h3 id="upskilling-question">Which languages show interest beyond current use?</h3>
+        <p>We looked beyond the five most-used languages to see whether any reached at least 10% interest without reported use.</p>
+        <dl className="insight-results">
+          <div><dt>Rust</dt><dd><strong>21.56%</strong> Above 10%</dd></div>
+          <div><dt>Go</dt><dd><strong>16.50%</strong> Above 10%</dd></div>
+          <div><dt>TypeScript</dt><dd><strong>7.59%</strong> Below 10%</dd></div>
+        </dl>
+        <p><strong>Finding: The original 10% hypothesis was supported.</strong></p>
+        <p>Rust and Go passed the threshold. TypeScript ranked next among languages outside the five most-used but remained below it.</p>
+        <small>Based on 27,079 eligible survey respondents. These percentages measure interest without reported use, not confirmed training needs.</small>
+      </section>
       <div className="spread">
       <LanguagePlot languages={languages} regionCount={nearby.length} {...selection} />
       <aside className="evidence" role="status" aria-atomic="true">
@@ -127,6 +140,12 @@ export default function Landscape({ languages, selected, setSelected }) {
               <span>reported usage<small>({count(current.used_count)} respondents)</small></span></div>
             <div className="metric"><b>{current.wanted_pct.toFixed(2)}%</b>
               <span>reported interest<small>({count(current.wanted_count)} respondents)</small></span></div>
+            <div className="metric without-use">
+              <b>{current.wanted_without_use_pct.toFixed(2)}%</b>
+              <span>Wanted without reported use
+                <small>({count(current.wanted_without_use_count)} of {count(current.eligible_respondents)} eligible respondents)</small>
+              </span>
+            </div>
             <p className="caption">Respondents can report both using {current.language} and wanting to work with it.</p>
           </>
         ) : <><h3>Language details</h3><p>Choose a language above or select a point to see its counts and percentages.</p></>}

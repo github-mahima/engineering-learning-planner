@@ -147,12 +147,12 @@ The selected JavaScript group is included within the overall survey population.
 | Visualization or feature | Data source | Fields used |
 |---|---|---|
 | Language Landscape scatter plot | `language_metrics.csv` | `language`, `used_pct`, `wanted_pct` |
-| Selected-language information panel | `language_metrics.csv` | Usage and interest counts, percentages, eligible respondent count |
+| Language Landscape details panel | `language_metrics.csv` | Counts and percentages for reported usage, reported interest, and wanted without reported use, plus the eligible respondent count |
 | Learning Pathways bar chart | `all_language_pathways.csv` | `source_language`, `target_language`, `pathway_pct`, `overall_wanted_without_use_pct` |
 | Selected-target information panel | `all_language_pathways.csv` | Pathway and overall counts, denominators, percentages |
 | Top 5 / 10 / 15 | `all_language_pathways.csv` | Ranked pathways with positive counts |
 | Difference sorting | `all_language_pathways.csv` | `pathway_pct` minus `overall_wanted_without_use_pct` |
-| Small-sample warning | `all_language_pathways.csv` | `eligible_source_users` |
+| Small-sample warning | `all_language_pathways.csv` | `pathway_count < 30` |
 
 The two datasets are served through FastAPI and displayed using React and Recharts.
 
@@ -170,7 +170,7 @@ The frontend changes the displayed records and selected language without changin
 
 **Rounding:** Stored percentages are rounded to two decimal places. Small rounding differences may occur when comparing displayed percentages.
 
-**Small groups:** The application displays a warning when the selected source language has fewer than 30 eligible respondents. This is a practical caution threshold, not a statistical guarantee.
+**Small samples:** A dagger (†) marks each source-to-target pathway supported by fewer than 30 respondents. Selecting that target shows a caution in the evidence panel. For Mojo → Erlang, 20 of 121 eligible Mojo users (16.53%) wanted Erlang without reporting its use. The count of 20 triggers the warning. The 121 eligible users supply the denominator.
 
 **Interpretation limits:** Reported interest does not confirm a learning plan, lack of knowledge, employment demand, or future technology adoption. The results represent survey selections, not causal relationships or training recommendations.
 
@@ -183,7 +183,7 @@ The processed datasets are generated using:
 
 Both scripts accept a configurable source-data path through `--input`. The pathways script also supports `--all-sources` to generate all language pairs.
 
-The GitHub repository includes both processed CSV files, the processing scripts, and dependency instructions. The original respondent-level cleaned dataset is maintained separately and is needed only when regenerating the processed files.
+The repository includes both aggregate CSVs. To rebuild them from the raw 2025 survey, follow [README Section 8](../README.md#8-regenerating-the-processed-datasets). The respondent-level files stay local.
 
 **Data source:** [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/)  
 **Project repository:** [Engineering Learning Planner](https://github.com/github-mahima/engineering-learning-planner)

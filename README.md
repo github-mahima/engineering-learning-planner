@@ -61,7 +61,7 @@ An interactive scatter plot displays:
 - **X-axis:** Percentage of eligible respondents who reported having worked with a language.
 - **Y-axis:** Percentage who reported wanting to work with that language.
 - Language selection through a dropdown or clickable points.
-- An evidence panel displaying the selected language's counts and percentages.
+- A details panel showing counts and percentages for reported usage, reported interest, and wanted without reported use.
 
 ### Learning Pathways
 
@@ -74,7 +74,7 @@ Features include:
 - Sorting by highest interest or signed percentage-point difference from the overall survey.
 - Clickable target languages with detailed evidence panels.
 - Counts, denominators, and percentage comparisons.
-- A preventive small-sample warning for source groups with fewer than 30 eligible respondents.
+- A dagger (†) beside each target with fewer than 30 supporting respondents for the selected source (`pathway_count < 30`). Selecting that target shows a caution beside its count in the evidence panel.
 
 Both visualizations are connected. Changing the selected source language updates the relevant data without changing the original survey calculations.
 
@@ -210,43 +210,36 @@ On macOS or Linux, create the environment with `python3 -m venv .venv` and use `
 
 ## 8. Regenerating the Processed Datasets
 
-Regeneration is optional because the application already includes both aggregate CSV files.
+The app includes both aggregate CSVs. To rebuild them, use Python 3.12 and PowerShell from the repository root. The only data preparation dependency is pandas 3.0.6.
 
-To regenerate them, the user needs the cleaned respondent-level `stack_overflow_clean.csv` prepared during the earlier FA550 A3 work.
+1. Download `results.csv` from the [official 2025 Stack Overflow Developer Survey archive](https://github.com/StackExchange/Survey/tree/main/packages/archive/2025). Open the file and choose **Download raw file**. Save it as `data/raw/results.csv`, creating the `raw` folder if needed. Keep both respondent-level CSVs local. Git ignores them.
 
-The original cleaned dataset is not included in this repository. Downloading the raw Stack Overflow survey alone will not necessarily reproduce the same results without applying the earlier cleaning steps.
-
-From the repository root:
+2. Create the virtual environment if you skipped Section 7, then install the pinned dependency and run the A3 survey cleaner.
 
 ```powershell
-$survey = '..\survey-data\stack_overflow_clean.csv'
-
+if (!(Test-Path .\.venv\Scripts\python.exe)) { py -3.12 -m venv .venv }
 .\.venv\Scripts\python.exe -m pip install -r scripts/requirements.txt
-
-.\.venv\Scripts\python.exe scripts/prepare_languages.py --input "$survey"
-
-.\.venv\Scripts\python.exe scripts/prepare_pathways.py --input "$survey" --all-sources
+.\.venv\Scripts\python.exe scripts/clean_stack_overflow.py --input data/raw/results.csv --output data/stack_overflow_clean.csv
 ```
 
-These commands overwrite the two aggregate CSV outputs.
+The cleaner keeps the 15 original A3 survey fields, trims text and adds the country code. It writes **49,191 respondents and 16 columns** to `data/stack_overflow_clean.csv`. It refuses to overwrite an existing file. For a repeat run, choose a fresh output path and use it as the input below.
 
-With the same cleaned input dataset, the expected results are:
+3. Regenerate the two aggregates. These commands replace the corresponding aggregate CSVs in `data/`.
 
-- 42 language metric records.
-- 1,722 ordered source-target pathway records.
-- 27,079 eligible distinct respondents.
+```powershell
+.\.venv\Scripts\python.exe scripts/prepare_languages.py --input data/stack_overflow_clean.csv
+.\.venv\Scripts\python.exe scripts/prepare_pathways.py --input data/stack_overflow_clean.csv --all-sources
+```
 
-As one verification example, the JavaScript-to-Go pathway contains 3,348 out of 17,896 eligible JavaScript users (18.71%).
+Both scripts require a respondent ID and at least one language in each usage and interest answer. This gives **27,079 eligible respondents**, **42 language metrics** in `data/language_metrics.csv` and **1,722 pathways** in `data/all_language_pathways.csv`.
 
-### Original Data Preparation
+The scripts split semicolon-separated answers and combine repeated IDs. As a check, the JavaScript-to-Go pathway contains 3,348 of 17,896 eligible JavaScript users (18.71%).
 
-The original survey CSV is available from the [Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/).
+### Data Provenance and Verification
 
-The cleaned respondent-level dataset used in this project was prepared during my earlier FA550 A3 assignment. The capstone processing scripts require that cleaned CSV as input.
+The original A3 cleaning logic is included in `scripts/clean_stack_overflow.py`. The raw survey and respondent-level cleaned CSV are not included in this repository, but the steps above explain how to download and reproduce the data. The cleaning process was independently verified against my original A3 dataset, producing identical cleaned data and aggregate results.
 
-To reproduce the complete pipeline, the earlier cleaning steps must be applied to the downloaded raw survey before running the two capstone scripts. Those earlier steps are not currently included in this repository, so exact raw-to-clean reproduction is not yet supported.
-
-The capstone scripts filter valid respondent IDs and complete language responses, split semicolon-separated language selections, combine repeated IDs, and calculate the aggregate metrics.
+---
 
 ## 9. Deployment
 
@@ -289,7 +282,7 @@ I performed several checks during development.
 - Tested Top 5, 10, and 15 controls.
 - Tested both ranking methods.
 - Verified that selected-target information updated correctly.
-- Checked small-sample warning behavior with simulated respondent groups.
+- Verified the warning for Mojo → Erlang (20 of 121 eligible Mojo users, or 16.53%) and checked that it appears at 29 supporting respondents and disappears at 30.
 - Confirmed the production frontend build completed.
 - Manually tested the deployed website.
 

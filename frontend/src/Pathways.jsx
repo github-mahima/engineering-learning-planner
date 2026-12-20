@@ -5,6 +5,8 @@ import {
 
 const count = value => value.toLocaleString('en-US')
 const percent = value => value.toFixed(2) + '%'
+const sampleThreshold = 30
+const isSmallSample = row => row.pathway_count < sampleThreshold
 
 function Evidence({ row }) {
   const difference = row.pathway_pct - row.overall_wanted_without_use_pct
@@ -16,6 +18,11 @@ function Evidence({ row }) {
           <small>{row.source_language} users wanted to work with {row.target_language} but did not report using it.</small></div>
         <strong>{percent(row.pathway_pct)}</strong>
       </div>
+      {isSmallSample(row) && (
+        <p className="sample-note">
+          Based on {count(row.pathway_count)} {row.pathway_count === 1 ? 'respondent' : 'respondents'}. Interpret this result cautiously.
+        </p>
+      )}
       <div className="ratio overall">
         <div><b>{count(row.overall_wanted_without_use_count)} of {count(row.eligible_respondents)}</b>
           <small>eligible respondents overall gave the same combination of answers for {row.target_language}.</small></div>
@@ -44,6 +51,7 @@ function Comparison({ source, rows: records }) {
   const [limit, setLimit] = useState(10)
   const [sort, setSort] = useState('interest')
   const rows = rankTargets(records, sort).slice(0, limit)
+  const hasSmallSamples = rows.some(isSmallSample)
   const [target, setTarget] = useState(rows[0].target_language)
   const current = rows.find(row => row.target_language === target)
   const max = Math.max(...rows.flatMap(row => [row.pathway_pct, row.overall_wanted_without_use_pct]))
@@ -61,8 +69,11 @@ function Comparison({ source, rows: records }) {
 
   function targetTick({ x, y, payload }) {
     const name = payload.value
+    const row = rows.find(item => item.target_language === name)
+    const small = row && isSmallSample(row)
     return (
       <g transform={`translate(${x},${y})`} className="target-tick"
+         aria-label={small ? `${name}, Small sample: fewer than ${sampleThreshold} respondents` : name}
          role="button" aria-pressed={target === name} tabIndex={0}
          onClick={() => setTarget(name)}
          onKeyDown={event => {
@@ -72,7 +83,9 @@ function Comparison({ source, rows: records }) {
            }
          }}>
         <rect x={-166} y={-17} width={166} height={34} fill="transparent" />
-        <text x={-6} textAnchor="end" dominantBaseline="middle">{name}</text>
+        <text x={-6} textAnchor="end" dominantBaseline="middle">
+          {name}{small && <tspan aria-hidden="true"> †</tspan>}
+        </text>
       </g>
     )
   }
@@ -108,7 +121,7 @@ function Comparison({ source, rows: records }) {
                    height={50} label={{ value: 'Wanted without reported use (%)', position: 'insideBottom' }}
                    tickLine={false} fontSize={12} stroke="#565450" />
             <YAxis type="category" dataKey="target_language" interval={0}
-                   width={rows.some(row => row.target_language.length > 12) ? 178 : 110}
+                   width={rows.some(row => row.target_language.length > 12) ? 178 : hasSmallSamples ? 124 : 110}
                    tickLine={false} tick={targetTick} />
             <Tooltip isAnimationActive={false} cursor={{ fill: '#21212108' }}
                      content={({ active, payload }) => {
@@ -131,6 +144,9 @@ function Comparison({ source, rows: records }) {
           </BarChart>
         </ResponsiveContainer>
       </div>
+      {hasSmallSamples && (
+        <p className="hint"><span aria-hidden="true">†</span> Based on fewer than {sampleThreshold} respondents. Interpret these comparisons cautiously.</p>
+      )}
       <p className="hint">Select a target name or either bar to inspect the counts.</p>
       </div>
       <Evidence row={current} />
@@ -171,13 +187,7 @@ export default function Pathways({ source }) {
     <section id="pathways" aria-labelledby="pathways-title">
       <div className="kicker">02 / Learning Pathways</div>
       <h2 id="pathways-title">{source ? `What other languages interest people who use ${source}?` : 'What other languages interest developers?'}</h2>
-      {sourceUsers !== null && sourceUsers < 30 && (
-        <p className="warning" role="status">
-          <strong>Small sample.</strong> Only {count(sourceUsers)} eligible respondents reported using {source}.
-          Percentages for this group may be unstable.
-        </p>
-      )}
-      {rows?.length === 0 && sourceUsers >= 30 && (
+      {rows?.length === 0 && sourceUsers !== null && (
         <p>{source} users ({count(sourceUsers)})</p>
       )}
       {!source ? <p className="deck">Choose a language in the <a href="#landscape">Language Landscape</a> to compare its users’ interests with the survey overall.</p>

@@ -85,6 +85,51 @@ select {
 }
 h2 { font-size: clamp(27px, 2.9vw, 41px); line-height: 1.1; letter-spacing: -0.025em; }
 .deck { font-size: clamp(17px, 1.5vw, 21px); font-style: italic; margin: 4px 0 14px; }
+.landscape-insight {
+  display: grid;
+  gap: 4px;
+  margin: 18px 0;
+  font-size: 16px;
+}
+.insight-label { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; }
+.landscape-insight h3 {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font: bold clamp(20px, 2vw, 25px)/1.2 var(--sans);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.landscape-insight small { font-size: 14px; color: #56534e; }
+.insight-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 6px 0;
+}
+.insight-results > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 16px;
+  background: #f1ede6;
+  border-radius: 9px;
+}
+.insight-results dt { font-weight: 700; }
+.insight-results dd { display: grid; margin: 0; text-align: right; font-size: 14px; }
+.insight-results strong {
+  color: var(--accent);
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .insight-results { grid-template-columns: 1fr; gap: 5px; }
+  .insight-results > div { padding: 6px 12px; }
+  .insight-results dd { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 0 12px; }
+}
 .spread { display: grid; grid-template-columns: minmax(0, 1fr) 29%; align-items: start; gap: 20px; }
 #pathways .spread { grid-template-columns: minmax(0, 1fr) 35%; }
 .spread > div { min-width: 0; }
@@ -101,6 +146,7 @@ h3 {
 }
 h3 em { font-style: normal; color: var(--accent); }
 .metric, .ratio { display: flex; align-items: center; gap: 14px; margin: 16px 18px; flex-wrap: wrap; }
+.metric.without-use { border-top: 1px solid var(--rule); padding-top: 14px; row-gap: 4px; }
 .metric b { font-size: clamp(25px, 2.35vw, 34px); color: var(--accent); }
 .metric span, .ratio > div { flex: 1 1 130px; }
 .evidence small { display: block; font-style: italic; font-size: 15px; }
@@ -197,7 +243,7 @@ h3 em { font-style: normal; color: var(--accent); }
 .overall strong { color: #444; background: #eae8e5; }
 .difference { margin: 0 12px 12px; padding: 12px; }
 .difference small { color: var(--ink); font-size: 17px; }
-.warning { border-left: 3px solid var(--accent); padding: 10px; background: #faeadc; margin-top: 10px; }
+.comparison .sample-note { margin: 0 16px; padding-bottom: 12px; color: #575551; font-size: 14px; }
 footer { margin-top: 26px; padding-top: 14px; border-top: 1px solid #75726e; }
 footer h2 { font-size: 24px; }
 footer p { margin-top: 6px; font-size: 16px; }

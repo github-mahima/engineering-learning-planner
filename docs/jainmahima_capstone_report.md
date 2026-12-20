@@ -38,13 +38,13 @@ Overall percentages use 27,079 eligible respondents. For Learning Pathways:
 
 The overall comparison uses all eligible respondents. The difference between source-group and overall percentages is expressed in **percentage points**.
 
-**Reproducibility:** The raw survey CSV can be downloaded from the [Stack Overflow 2025 survey website](https://survey.stackoverflow.co/2025/). My original A3 cleaning process produced the respondent-level dataset used here. The capstone scripts, `scripts/prepare_languages.py` and `scripts/prepare_pathways.py`, generate the two aggregate CSV files without an additional dataset join. The repository includes these outputs and the calculation definitions in `docs/data_dictionary.md`. Reproducing the exact cleaned input also requires the earlier A3 cleaning steps.
+**Reproducibility:** Download `results.csv` from the [2025 Stack Overflow survey archive](https://github.com/StackExchange/Survey/tree/main/packages/archive/2025). Run `scripts/clean_stack_overflow.py`, which preserves my original A3 survey-cleaning logic. Pass `stack_overflow_clean.csv` to `scripts/prepare_languages.py` and `scripts/prepare_pathways.py --all-sources` to rebuild both aggregates. [README Section 8](../README.md#8-regenerating-the-processed-datasets) gives the commands. The [data dictionary](data_dictionary.md) defines the calculations.
 
 ## 3. Visualization Design and Decisions
 
 I developed a **Visual Analytics System** with two connected views, allowing users to move from overall language patterns to more specific interests.
 
-**Language Landscape:** A scatter plot compares reported usage percentage (X-axis) and interest percentage (Y-axis) across 42 languages. Users can select languages through chart points or a dropdown.
+**Language Landscape:** The scatter plot compares usage (X-axis) and interest (Y-axis) across 42 languages. Selecting a point or dropdown option shows counts and percentages for reported usage, reported interest, and wanted without reported use in the details panel.
 
 **Learning Pathways:** Horizontal paired bars compare interest in target languages among users of a selected source language with the overall survey. Users can filter the Top 5, 10, or 15 targets and sort by highest interest or percentage-point difference.
 
@@ -59,7 +59,7 @@ The views share the same source-language selection. I also improved the initial 
 | **Sorting** | I included highest-interest and percentage-point-difference rankings instead of one fixed order because they reveal different patterns. |
 | **Connected selection** | I linked both charts rather than using independent filters to support exploration without repeated selections. |
 
-I also added a preventive warning for source-language groups with fewer than 30 eligible respondents. These changes improved usability and interpretation without changing the underlying calculations.
+A dagger (†) marks source-to-target pathways with fewer than 30 supporting respondents (`pathway_count < 30`). Selecting a marked target shows a caution beside its count in the evidence panel.
 
 ## 4. Findings and Analytical Insights
 
@@ -81,7 +81,7 @@ I identified three important limitations:
 
 **2. Interest is not a confirmed skill gap:** Wanting to work with a language does not prove someone lacks knowledge or intends to learn it. I therefore describe reported interests rather than confirmed training requirements.
 
-**3. Group size and overlapping populations:** Source groups vary in size and are included in the overall survey population. The comparisons are descriptive rather than independent-group statistical tests. I display respondent counts and a preventive warning for groups below 30, although that threshold does not guarantee representativeness.
+**3. Group size and overlapping populations:** Source groups vary in size and are included in the overall survey population. These comparisons are descriptive, not independent-group statistical tests. The pathway warning highlights results supported by fewer than 30 respondents, but reaching 30 does not guarantee representativeness.
 
 A potential misunderstanding is that Rust's high interest makes it the best training priority. The application avoids automatic recommendations because business needs, existing systems, and developer preferences also matter.
 
@@ -99,7 +99,7 @@ A potential misunderstanding is that Rust's high interest makes it the best trai
 
 I independently verified selected calculations against the cleaned survey data, including respondent eligibility, C metrics, and JavaScript-to-Go. Codex later recalculated all **42 language records and 1,722 pathways**, matching the processed CSV files.
 
-I manually tested connected chart selection, C++ and C#, Top N filters, sorting, information panels, and navigation. Codex tested the small-sample warning using simulated groups of 25 and 30 respondents. The smallest actual source group contained 121 respondents.
+I manually tested connected chart selection, C++ and C#, Top N filters, sorting, information panels, and navigation. After earlier simulations with groups of 25 and 30, Codex checked pathway counts of 29 and 30 and verified the warning for Mojo → Erlang (20 of 121 eligible Mojo users, or 16.53%). Mojo was the smallest source group.
 
 I built the application using **Python, pandas, FastAPI, React, and Recharts** and deployed it on **Vercel**. I verified the live application manually. The GitHub repository includes processing scripts, aggregate datasets, dependencies, and setup instructions; the original cleaned respondent-level dataset is maintained separately.
 
